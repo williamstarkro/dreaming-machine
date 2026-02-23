@@ -1,0 +1,103 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  cursor: none;
+}
+
+body:hover {
+  cursor: default;
+}
+
+#canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.overlay-element {
+  transition: opacity 1s ease;
+}
+
+.hud-bottom-left {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hud-bottom-right {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-align: right;
+}
+
+.hud-center {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.phase-indicator {
+  opacity: 0.4;
+}
+
+.cycle-count {
+  opacity: 0.3;
+  margin-top: 4px;
+}
+
+.start-prompt {
+  opacity: 0.8;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+.dream-text {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  letter-spacing: 0.15em;
+  max-width: 60vw;
+  text-align: center;
+  line-height: 2;
+  opacity: 0;
+  transition: opacity 3s ease;
+}

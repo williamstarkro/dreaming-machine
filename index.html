@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dreaming Machine</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="overlay"></div>
+  <script>
+    window.__errors = [];
+    window.addEventListener('error', (e) => { window.__errors.push(e.message + ' at ' + e.filename + ':' + e.lineno); console.error('CAUGHT:', e.message, e.filename, e.lineno); });
+    window.addEventListener('unhandledrejection', (e) => { window.__errors.push('Promise: ' + String(e.reason)); console.error('UNCAUGHT PROMISE:', e.reason); });
+  </script>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
